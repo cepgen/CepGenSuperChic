@@ -6,6 +6,9 @@ process = cepgen.Module('superchic',
         process = 59,
     ),
     inKinematics = cepgen.Parameters(
+        pdgIds = (2212, 2212),
+        #pdgIds = (10082208, 10082208),
+        #pdgIds = (10082208, 2212),
         sqrtS = 13.e3,
     )
 )

@@ -13,8 +13,8 @@ file(GLOB SOURCES src/*.cpp)
 file(GLOB_RECURSE F77_SOURCES src/*.f)
 
 add_library(CepGenSuperChic SHARED ${SOURCES} ${F77_SOURCES})
-target_link_libraries(CepGenSuperChic PRIVATE SuperChic::SuperChic)
-target_include_directories(CepGenSuperChic PRIVATE ${CepGen_INCLUDE_DIRS})
+target_link_libraries(CepGenSuperChic PRIVATE ${SuperChic_LIBRARIES})
+target_include_directories(CepGenSuperChic PRIVATE ${PROJECT_SOURCE_DIR} ${CepGen_INCLUDE_DIRS})
 
 file(GLOB_RECURSE input_cards RELATIVE ${PROJECT_SOURCE_DIR} cards/*)
 foreach(_files ${input_cards})

@@ -22,11 +22,15 @@
 #include <CepGen/Physics/PDG.h>
 #include <CepGen/Process/Process.h>
 
+#include "CepGenSuperChic/SuperChicInterface.h"
+
 using namespace cepgen;
 
 class SuperChicProcess final : public cepgen::proc::Process {
 public:
-  explicit SuperChicProcess(const ParametersList& params) : proc::Process(params), process_(steer<int>("process")) {}
+  explicit SuperChicProcess(const ParametersList& params) : proc::Process(params) {
+    superchic::process().proc = steer<int>("process");
+  }
 
   proc::ProcessPtr clone() const override { return proc::ProcessPtr(new SuperChicProcess(*this)); }
 
@@ -43,7 +47,11 @@ public:
   double computeWeight() override {}
 
   void prepareKinematics() override {
+    superchic::setBeamsPdgIds(event()(Particle::IncomingBeam1)[0].integerPdgId(),
+                              event()(Particle::IncomingBeam2)[0].integerPdgId());
+    superchic::supinit();
     //defineVariable(m_u_t1_, Mapping::linear, {0., 1.}, "u_t1");
+    superchic::header();
   }
 
   void fillKinematics() override {}
@@ -56,7 +64,6 @@ public:
   }
 
 private:
-  const int process_;
 };
 
 REGISTER_PROCESS("superchic", SuperChicProcess);
