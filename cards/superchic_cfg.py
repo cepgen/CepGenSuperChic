@@ -4,6 +4,7 @@ import Config.Core as cepgen
 process = cepgen.Module('superchic',
     processParameters = cepgen.Parameters(
         process = 59,
+        softSurvivalEffects = 4,
     ),
     inKinematics = cepgen.Parameters(
         pdgIds = (2212, 2212),

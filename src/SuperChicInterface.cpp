@@ -51,9 +51,15 @@ namespace superchic {
     if (beam.empty())
       throw CG_FATAL("superchic:setBeamsPdgIds")
           << "Failed to assign a SuperChic particle name to PDG ids=" << pdgid1 << "/" << pdgid2 << ".";
-    CG_INFO("superchic:setBeamsPdgIds") << "Particle with PDG id=" << pdgid1 << "/" << pdgid2
-                                        << " is assigned to beam mode name '" << beam << "'.";
-    ::strcpy(superchic::btype().beam.data(), beam.c_str());
-    superchic::btype().beam[beam.size()] = 0;
+    CG_DEBUG("superchic:setBeamsPdgIds") << "Particle with PDG id=" << pdgid1 << "/" << pdgid2
+                                         << " is assigned to beam mode name '" << beam << "'.";
+    fillCharArray(superchic::btype().beam, beam);
+  }
+
+  void fillChars(char* arr, size_t size, const std::string& str) {
+    std::fill_n(arr, size, 0);
+    ::strcpy(arr, str.c_str());
+    if (str.size() < size)
+      arr[str.size()] = 0;
   }
 }  // namespace superchic
